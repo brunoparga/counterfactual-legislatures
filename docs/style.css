@@ -87,10 +87,13 @@ td b { color: #fff; }
         border-top:1px solid var(--rule); padding-top:.7rem; }
 .gate b { color:var(--fg); }
 
-/* Footer: closed shows the licence line, open shows every credit. */
-footer summary { cursor:pointer; list-style:none; }
+/* Footer: the licence line is the toggle; the chevron at its right end opens every credit. */
+footer summary { display:flex; justify-content:space-between; align-items:center; gap:1rem;
+  cursor:pointer; list-style:none; }
 footer summary::-webkit-details-marker { display:none; }
-footer summary::before { content:"\203A"; display:inline-block; width:1em;
-  transition:transform .15s; }
-footer details[open] summary::before { transform:rotate(90deg); }
+footer .more { flex:none; display:inline-flex; align-items:center; gap:.4rem; }
+footer .chev { display:inline-block; width:.7rem; height:.7rem; margin:0 .3rem .3rem;
+  border-right:2px solid currentColor; border-bottom:2px solid currentColor;
+  transform:rotate(45deg); transition:transform .15s; }
+footer details[open] .chev { transform:rotate(-135deg); margin:.3rem .3rem 0; }
 footer details > p:first-of-type { margin-top:1rem; }
