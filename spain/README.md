@@ -80,7 +80,7 @@ sitting on it keep losing people.
 
 ### The counterfactuals
 
-| scenario | weight ratio | Loosemore-Hanby | seats moved |
+| scenario | weight ratio | malapportionment (Loosemore-Hanby) | seats moved |
 |---|---|---|---|
 | official (LOREG art. 162) | 4.13 | 10.52 | — |
 | floor cut from 2 seats to 1 | 3.50 | 5.46 | 18 |

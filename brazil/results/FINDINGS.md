@@ -63,7 +63,22 @@ Worst-to-best ratio of people per seat:
 | 2010 | 10.47x | 10.47x | 1.35x |
 | 2022 | 7.97x | 7.97x | 1.30x |
 
-For 1994 onwards the first two columns are identical, because the ratio is set
+Malapportionment index -- the percentage of seats that would have to change
+state for every state's seats to match its population (Loosemore-Hanby applied
+to states, as in Samuels & Snyder 2001):
+
+| Election (census) | Real (frozen) table | Rule recomputed | Floor 1, no ceiling |
+|---|---|---|---|
+| 1990 (1991, 503 seats) | 10.22 | 8.04 | 0.54 |
+| 1994-1998 (1991) | 9.12 | 8.03 | 0.59 |
+| 2002-2006 (2000) | 9.10 | 8.20 | 0.77 |
+| 2010-2018 (2010) | 9.35 | 8.07 | 0.67 |
+| 2022 (2022) | 10.43 | 8.28 | 0.56 |
+
+In 2022 about a fifth of it is the freeze (an eighth to a seventh in earlier
+years) and the rest the limits.
+
+For 1994 onwards the first two columns of the ratio table are identical, because the ratio is set
 entirely by the two binding constraints -- Roraima at the floor, Sao Paulo at
 the ceiling -- and both are pinned in both scenarios. **The freeze
 redistributes unfairness among the middle states; the limits create it at the

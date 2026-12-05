@@ -86,3 +86,11 @@ td b { color: #fff; }
 .gate { color:var(--dim); font-size:.85rem; margin-top:1.3rem;
         border-top:1px solid var(--rule); padding-top:.7rem; }
 .gate b { color:var(--fg); }
+
+/* Footer: closed shows the licence line, open shows every credit. */
+footer summary { cursor:pointer; list-style:none; }
+footer summary::-webkit-details-marker { display:none; }
+footer summary::before { content:"\203A"; display:inline-block; width:1em;
+  transition:transform .15s; }
+footer details[open] summary::before { transform:rotate(90deg); }
+footer details > p:first-of-type { margin-top:1rem; }

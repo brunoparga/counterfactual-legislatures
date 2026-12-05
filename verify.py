@@ -350,6 +350,12 @@ def headlines():
          ratio(y["actual"]["seats_by_uf"]), 7.97, 0.01, "×")
     near("Brazil 2022: ratio without the floor and ceiling",
          ratio(y["no_limits"]["seats_by_uf"]), 1.30, 0.01, "×")
+    tp = sum(pop.values())
+    def mal(seats):
+        ts = sum(seats.values())
+        return 50 * sum(abs(seats[u] / ts - pop[u] / tp) for u in seats)
+    for sc, want in (("actual", 10.43), ("recomputed_with_limits", 8.28), ("no_limits", 0.56)):
+        near(f"Brazil 2022: malapportionment index, {sc}", mal(y[sc]["seats_by_uf"]), want, 0.01)
     check("Brazil 2022: São Paulo seats, actual then uncapped",
           (y["actual"]["seats_by_uf"]["SP"], y["no_limits"]["seats_by_uf"]["SP"]), (70, 112))
 
