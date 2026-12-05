@@ -1,98 +1,55 @@
 # Licensing of data
 
-The code in this repository is under Apache-2.0 (see `LICENSE` and `NOTICE`).
-Data is a separate question, and deliberately not answered once for everything.
+The code is Apache-2.0 (`LICENSE`, `NOTICE`). Data is licensed dataset by
+dataset, because each output inherits terms from what it was built from.
+`SOURCES.json` is the record: every input with its licence and the
+attribution it requires, every output with its inputs and its licence.
 
-## Why not a single licence
+## What is under what
 
-A generated dataset inherits obligations from whatever it was generated from,
-and those obligations differ by country in ways that do not survive a blanket
-declaration:
+- **CC BY 4.0**: everything built without election results. That covers the
+  US districting plans, district demographics and compactness scores (from
+  public-domain census data), the Brazil and Spain apportionment results, and
+  the near-miss lists of roll calls. For the census-only outputs this is a
+  choice, not an obligation: CC BY rather than CC0 so that reuse stays
+  citable.
+- **CC BY-SA 4.0**: everything containing the US block-level election results
+  from Dave's Redistricting. That covers the vote scorings in `usa/results/`
+  (`index.json`, `enacted_*.json`, `splitline_*.json`), `usa/results/sens/`,
+  `usa/results/reweighted.json`, and any map coloured by votes.
+- **The site** (`docs/`, polisci.brunoparga.net): markup and stylesheet are
+  Apache-2.0, and prose and maps are CC BY 4.0. The maps show district
+  boundaries only. Seat counts and margins quoted in the prose are facts, so
+  quoting them doesn't make the prose share-alike. The Center for Range
+  Voting's map belongs to them and is credited in the footer.
 
-- **United States.** Census files and cartographic boundaries are works of the
-  federal government and carry no copyright. Anything derived from them alone
-  can be released on any terms.
-- **European Union.** A *sui generis* database right exists that has no US
-  equivalent, so a dataset derived from an EU database may carry obligations
-  its US analogue would not.
-- **OpenStreetMap.** ODbL, which is share-alike. Any *derived database* must
-  also be ODbL. This is **incompatible with CC-BY**, and OSM is the obvious
-  fallback for boundaries in countries without good official geodata. Anything
-  touched by OSM is ODbL, full stop.
-- **National statistical agencies.** Generally open, but each demands specific
-  attribution wording — UK under OGL, Germany under dl-de/by-2-0, France under
-  Licence Ouverte. A repository-level "CC-BY" does not discharge those.
+Effect sizes taken from published research are facts too: cite the paper,
+never redistribute it.
 
-So the licence is declared **per dataset**, not per repository.
+## Dave's Redistricting asks that its data never be sold
 
-## The rule
+DRA's licence adds one line to CC BY-SA: "You agree not to sell any of this
+data under any circumstances." That binds whoever downloads from DRA,
+including this project, and nothing here is sold. CC BY-SA forbids extra
+conditions on adapted material, so the outputs here are plain CC BY-SA 4.0.
 
-Every generated dataset carries provenance naming each input, its source, the
-date retrieved, its licence, and any attribution string that licence requires.
-The output's own licence is whatever is compatible with all of its inputs.
+We ask, without making it a condition, that anyone reusing them respect
+DRA's wish too. DRA, and the Voting and Election Science Team and others
+whose returns it packages, made years of work freely available, and not
+selling it is a small thing to give back.
 
-**Default: CC-BY-4.0**, used wherever every input permits it. All US-derived
-output currently qualifies, since the inputs are uncopyrighted federal works.
+## What we owe our sources
 
-CC-BY rather than CC0 so that reuse remains citable. The inputs impose no
-attribution requirement, so this is a choice, not an inheritance.
+- **Center for Range Voting**: the credit in `NOTICE`, on any reuse of the
+  maps, including the ones generated here, since the method is theirs.
+- **Election Passport** (David Lublin): cite it in the form its site gives,
+  and send the author a copy of any work produced with it. The site states no
+  permission to redistribute the files. They are kept in
+  `brazil/upstream/electionpassport/` while that permission is asked for.
+- **Everyone else**: the attribution string recorded for them in
+  `SOURCES.json`, which the site footer carries.
 
-## Findings from published research
-
-Later phases pair legislative outcomes with published effect sizes — "policy A
-changes variable X by this much". An effect size is a fact, and facts are not
-copyrightable. Cite the paper; never redistribute it. Any table of such
-findings in this repository is a set of citations plus numbers, not an archive
-of literature.
-
-## Attribution we owe
-
-The shortest splitline method and the maps this project reproduces come from
-the Center for Range Voting, whose page grants reuse on one condition:
-
-> We give permission to all to re-use these images provided they cite the
-> Center for Range Voting, this web page, and us; the Shortest Splitline
-> algorithm was invented by Warren D. Smith and the program that produced the
-> images was written by Ivan Ryan; the underlying data is from the US Census
-> Bureau.
-
-`NOTICE` carries that credit in the form we use. It applies to the maps
-generated here, not only to theirs: the method is theirs whoever runs it. Any
-reuse of images from this repository should carry it too.
-
-## The site
-
-`docs/` is published at polisci.brunoparga.net and mixes three kinds of thing,
-so it takes three answers rather than inheriting one:
-
-- **Markup and stylesheet** — code, and Apache-2.0 with the rest of it.
-- **Prose** — CC-BY-4.0. Apache-2.0 would technically cover it, but a licence
-  written about source and object form, derivative works of software and
-  patent grants is the wrong instrument for an essay.
-- **Maps** — CC-BY-4.0, as derivatives of the cut trees, which is the same
-  answer the trees already have.
-- **The Center for Range Voting's map** — theirs, used under the permission
-  quoted above and credited in the page footer.
-
-Nothing else is pulled in. The page loads no webfonts, no CDN, no third-party
-scripts or stylesheets; the only external references are ordinary hyperlinks,
-which carry no licence obligation. Font stacks name system fonts rather than
-distributing any.
-
-DejaVu Sans is used by `shared/tools/label_map.py` to draw captions into the
-map images. Its licence permits this explicitly, and glyphs rendered into a
-raster are not a redistribution of the font, so nothing is owed -- recorded
-here only so an audit does not have to work it out again.
-
-## Third-party material not committed here
-
-- **rangevoting.org's published maps** (`usa/upstream/reference/`), the comparison
-  baseline for reproducing the 2000 results. Their reuse terms above are met
-  by the credit in `NOTICE`, so keeping them out is a scope and size choice
-  rather than a licensing one.
-- **Census source files** (`usa/upstream/`), excluded for size — they are public
-  domain and freely redownloadable. `MANIFEST.json` and `MANIFEST.sha256` are
-  tracked instead, recording a checksum and the exact Wayback snapshot for
-  every downloaded file, so each one is both verifiable and re-fetchable. The
-  apportionment tables are the exception: 104 KB whose origin URL was never
-  recorded, so the bytes themselves are committed.
+Before adding a country, check the terms of its sources. OpenStreetMap's ODbL
+is share-alike and incompatible with CC BY. National statistics offices,
+including the UK's (OGL), Germany's (dl-de/by-2-0) and France's (Licence
+Ouverte), each require their own attribution wording.

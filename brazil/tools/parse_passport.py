@@ -59,7 +59,11 @@ def parse(path):
                     votes[p] = votes.get(p, 0) + x
             # The file carries a BRASIL row of national totals alongside the
             # states. It is not a constituency, so it is held aside -- and used
-            # as a checksum, since the 27 states must sum to it.
+            # as a checksum, since the 27 states must sum to it. They do in
+            # every year except 2006, where the BRASIL row's VALID figure is
+            # 763 higher than its own party columns and its own ballots minus
+            # blank and invalid; the state rows are consistent, so the national
+            # cell is the one in error.
             out.setdefault(year, {})[uf] = {
                 "valid": int(float(row[9])) if row[9].strip() else sum(votes.values()),
                 "votes": votes}

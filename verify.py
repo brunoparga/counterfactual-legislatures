@@ -393,8 +393,24 @@ def site():
     data says, and that the tree is internally sound."""
     section("6. The published site")
     D = ROOT / "docs"
-    pages = sorted(D.rglob("*.html"))
+    # Jekyll publishes the pages, not what sits under _includes/ and the like,
+    # and fills in {% include %} tags from docs/_includes/ when it does.
+    pages = sorted(p for p in D.rglob("*.html")
+                   if not any(part.startswith("_") for part in p.relative_to(D).parts))
     check("pages present", len(pages), 9)
+    missing_inc = []
+
+    def render(p):
+        t = re.sub(r"\A---\n.*?---\n", "", p.read_text(), flags=re.S)
+        def inc(m):
+            f = D / "_includes" / m.group(1)
+            if not f.exists():
+                missing_inc.append(f"{p.relative_to(D)} -> {m.group(1)}")
+                return ""
+            return f.read_text()
+        return re.sub(r"{%\s*include\s+(\S+)\s*%}", inc, t)
+    rendered = {p: render(p) for p in pages}
+    check("every Jekyll include exists", missing_inc, [])
 
     import html.parser
 
@@ -418,10 +434,10 @@ def site():
     broken, unclosed = [], []
     for p in pages:
         q = P()
-        q.feed(p.read_text())
+        q.feed(rendered[p])
         if q.stack or q.bad:
             unclosed.append(p.name)
-        for ref in re.findall(r'(?:src|href)="((?!https?:|#|mailto:)[^"]+)"', p.read_text()):
+        for ref in re.findall(r'(?:src|href)="((?!https?:|#|mailto:)[^"]+)"', rendered[p]):
             if not (p.parent / ref.split("#")[0]).exists():
                 broken.append(f"{p.relative_to(D)} -> {ref}")
     check("every page is well-formed", unclosed, [])
@@ -429,7 +445,7 @@ def site():
 
     used = set()
     for p in pages:
-        for m in re.findall(r'class="([^"]+)"', p.read_text()):
+        for m in re.findall(r'class="([^"]+)"', rendered[p]):
             used |= set(m.split())
     styled = set(re.findall(r"\.([a-zA-Z][\w-]*)", (D / "style.css").read_text()))
     check("every class used on a page has a rule", sorted(used - styled), [])
@@ -437,11 +453,11 @@ def site():
     # navigation separators are in the markup, so they survive a missing stylesheet
     navless = [p.name for p in pages
                if "&middot;" not in re.search(r'<nav class="sitenav">.*?</nav>',
-                                              p.read_text(), re.S).group(0)]
+                                              rendered[p], re.S).group(0)]
     check("navigation bullets are in the markup, not only in CSS", navless, [])
 
     # the numbers on the pages against the numbers in the data
-    text = {p.relative_to(D).as_posix(): p.read_text() for p in pages}
+    text = {p.relative_to(D).as_posix(): rendered[p] for p in pages}
     rows = load("usa/results/enacted_cd113__E_12_PRES.json")["districts"]
     dcount = sum(1 for r in rows if r["dem"] > r["rep"])
     s2010 = load("usa/results/demographics/summary_2010.json")
@@ -495,6 +511,15 @@ def provenance():
     check("every source marked as included is present", missing, [],
           f"{sum(1 for s in src['sources'] if s.get('included_here'))} sources "
           f"keep their bytes in the repository")
+    # CITATION.cff must name every country the repository covers. A country
+    # is a top-level directory with a results/ folder; a new one fails here
+    # until it is added to this map and to the abstract.
+    names = {"usa": "United States", "brazil": "Brazil", "spain": "Spain"}
+    cff = (ROOT / "CITATION.cff").read_text()
+    countries = sorted(p.name for p in ROOT.iterdir() if (p / "results").is_dir())
+    unnamed = [c for c in countries if names.get(c, "\0") not in cff]
+    check("CITATION.cff names every country covered", unnamed, [],
+          ", ".join(names.get(c, c) for c in countries))
     for f in ("REPRODUCING.md", "SOURCES.json", "LICENSE", "NOTICE", "LICENSE-DATA.md"):
         record(PASS if (ROOT / f).exists() else FAIL, f"{f} present")
 

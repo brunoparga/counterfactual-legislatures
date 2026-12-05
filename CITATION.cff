@@ -10,14 +10,22 @@ authors:
   - given-names: Bruno
     family-names: Parga
 repository-code: 'https://github.com/brunoparga/counterfactual-legislatures'
+url: 'https://polisci.brunoparga.net'
 abstract: >-
-  Redraws legislatures under electoral systems other than the ones
-  actually used. The first phase reproduces and extends the shortest
-  splitline districting of the United States across the 2000, 2010 and
-  2020 censuses, under three House-size rules and four choices of
-  whether the District of Columbia and Puerto Rico are apportioned.
-  The districting engine is a port of Ivan Ryan's 2007 autodistrict;
-  everything else is original.
+  Recomputes legislatures under electoral rules other than the ones
+  actually used, and asks whether the changed seats would have changed
+  what the legislature passed. For the United States House, it
+  reproduces and extends shortest splitline districting across the
+  2000, 2010 and 2020 censuses, scores the districts with presidential
+  votes for partisan bias, and measures their compactness and racial
+  composition. For Brazil's Chamber of Deputies (1990-2022) and Spain's
+  Congress of Deputies (2008-2023), it recomputes the apportionment of
+  seats to states and provinces without their minimum-seat floors (and,
+  for Brazil, its ceiling).
+  In the United States and Brazil it screens close roll-call votes for
+  ones the counterfactual chamber could have reversed. The districting
+  engine is a port of Ivan Ryan's 2007 autodistrict; everything else is
+  original.
 keywords:
   - redistricting
   - electoral systems
@@ -25,4 +33,12 @@ keywords:
   - proportional representation
   - gerrymandering
   - shortest splitline
-license: Apache-2.0
+  - malapportionment
+  - roll-call votes
+  - United States House of Representatives
+  - Brazil
+  - Spain
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+  - CC-BY-SA-4.0

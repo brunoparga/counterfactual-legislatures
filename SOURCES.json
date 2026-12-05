@@ -211,14 +211,14 @@
       "publisher": "Election Passport, American University",
       "country": "BR",
       "retrieved": "2026-09-07",
-      "licence": "free public access for research; terms stated on electionpassport.com",
+      "licence": "free to everyone, on two conditions stated on electionpassport.com: cite it in the form given there, and send a copy of any work produced with it to the author. No redistribution permission is stated.",
       "share_alike": false,
       "attribution_required": true,
-      "attribution": "Brazil constituency results: David Lublin, Election Passport (electionpassport.com)",
+      "attribution": "David Lublin. \"Election Passport.\" American University. http://www.electionpassport.com",
       "redistributable": false,
       "included_here": true,
       "path": "brazil/upstream/electionpassport/",
-      "note": "The only reachable source for the 1990 election, which predates TSE's machine-readable repository, and the only usable source for 1994, whose TSE file records no legenda votes. Party totals per state, not coalition totals, so it supports a party-level series rather than Brazil's actual pre-2020 rule. Carries a BRASIL row of national totals used as a checksum: the 27 states sum to it exactly in every year but 2006, which is off by 763 votes in the source. 88 KB, committed because it is small and because its upstream is a personal academic site with no archival guarantee. Election Passport is merging into the Constituency-Level Elections Archive (CLEA), which is the better long-term citation. Documentation in BR.pdf."
+      "note": "The only reachable source for the 1990 election, which predates TSE's machine-readable repository, and the only usable source for 1994, whose TSE file records no legenda votes. Party totals per state, not coalition totals, so it supports a party-level series rather than Brazil's actual pre-2020 rule. Carries a BRASIL row of national totals used as a checksum: the 27 states sum to it exactly, in every column and every year, except one cell. The 2006 BRASIL row gives 93,185,450 valid votes, which is 763 more than its own party columns, its own ballots minus blank and invalid, and the states' valid votes all agree on (93,184,687). The error is in that one national figure; the state rows are consistent. 88 KB, committed because it is small and because its upstream is a personal academic site with no archival guarantee. Election Passport is merging into the Constituency-Level Elections Archive (CLEA), which is the better long-term citation. Documentation in BR.pdf."
     },
     {
       "id": "ptwiki-chamber-seat-tables",
@@ -323,11 +323,11 @@
         "medsl-county-president"
       ],
       "licence": "CC-BY-SA-4.0",
-      "note": "Share-alike, inherited from the election data -- not the CC-BY the cut trees carry. A map showing election results and a map showing only districts are under different licences, and each says so in its own credit line."
+      "note": "Share-alike, inherited from the election data -- not the CC-BY the cut trees carry. A map showing election results and a map showing only districts are under different licences, and each says so in its own credit line. DRA asks that its data never be sold; that request is passed on to anyone reusing this output, as a request rather than a licence condition, since CC BY-SA allows no added terms."
     },
     {
       "id": "vote-scorings",
-      "path": "usa/results/*.json",
+      "path": "usa/results/index.json, usa/results/enacted_*.json, usa/results/splitline_*.json",
       "derived_from": [
         "districting-plans",
         "dra-block-elections",
@@ -335,7 +335,7 @@
         "medsl-county-president"
       ],
       "licence": "CC-BY-SA-4.0",
-      "note": "Per-district two-party margins for each (plan, contest) pair, plus national summaries. Share-alike, inherited from the election data."
+      "note": "Per-district two-party margins for each (plan, contest) pair, plus national summaries. Share-alike, inherited from the election data. DRA asks that its data never be sold; that request is passed on to anyone reusing this output, as a request rather than a licence condition, since CC BY-SA allows no added terms."
     },
     {
       "id": "district-demographics",
@@ -355,10 +355,11 @@
       "derived_from": [
         "tse-chamber-results",
         "election-passport-brazil",
-        "ibge-population-uf"
+        "ibge-population-uf",
+        "ptwiki-chamber-seat-tables"
       ],
       "licence": "CC-BY-4.0",
-      "note": "Seats per state and per party under the actual apportionment, under the constitutional rule recomputed on current population, under a floor of 1 with no ceiling, and under a single national district, for nine Chamber elections 1990-2022. Two series because seats were won by coalitions until 2018: TSE is coalition-level (1998-2022), Election Passport party-level (1990-2014). All inputs are freely reusable with attribution and none is share-alike, so CC-BY as with the US plans."
+      "note": "Seats per state and per party under the actual apportionment, under the constitutional rule recomputed on current population, under a floor of 1 with no ceiling, and under a single national district, for nine Chamber elections 1990-2022. Two series because seats were won by coalitions until 2018: TSE is coalition-level (1998-2022), Election Passport party-level (1990-2014). All inputs are freely reusable with attribution. The Wikipedia seat tables are share-alike, but only the 1990 and 1994 seat counts are taken from them, which are facts rather than expression, so the output stays CC-BY as with the US plans."
     },
     {
       "id": "brazil-near-miss",
@@ -390,7 +391,7 @@
         "medsl-county-president"
       ],
       "licence": "CC-BY-SA-4.0",
-      "note": "The same scoring repeated across the model, cut-metric and house-size axes, to say how much of the headline is the finding and how much is the parameter choice. Two of the five runs are recorded as gate failures rather than results: under a larger house the seven states with no block-level election data need two districts each, the statewide shortcut that covers them stops applying, and they fall out of every plan in the run including the enacted baseline. Share-alike, inherited from the election data."
+      "note": "The same scoring repeated across the model, cut-metric and house-size axes, to say how much of the headline is the finding and how much is the parameter choice. Two of the five runs are recorded as gate failures rather than results: under a larger house the seven states with no block-level election data need two districts each, the statewide shortcut that covers them stops applying, and they fall out of every plan in the run including the enacted baseline. Share-alike, inherited from the election data. DRA asks that its data never be sold; that request is passed on to anyone reusing this output, as a request rather than a licence condition, since CC BY-SA allows no added terms."
     },
     {
       "id": "compactness",
@@ -420,7 +421,7 @@
         "vote-scorings"
       ],
       "licence": "CC-BY-SA-4.0",
-      "note": "Probability that each shortlisted roll call would have gone the other way under splitline districts. Unlike Brazil, the delegation is resampled at constant size: US apportionment fixes how many seats a state has, so the counterfactual converts members between parties rather than adding or removing them, drawing the arrivals from that state's observed members of the receiving party with absences included. The seat difference is applied, not the level, because 231 and 209 are districts carried by a presidential candidate while the House that sat was 201 D. Exact by construction when no seat moves. Share-alike, because the per-state deltas come from the DRA-derived scorings."
+      "note": "Probability that each shortlisted roll call would have gone the other way under splitline districts. Unlike Brazil, the delegation is resampled at constant size: US apportionment fixes how many seats a state has, so the counterfactual converts members between parties rather than adding or removing them, drawing the arrivals from that state's observed members of the receiving party with absences included. The seat difference is applied, not the level, because 231 and 209 are districts carried by a presidential candidate while the House that sat was 201 D. Exact by construction when no seat moves. Share-alike, because the per-state deltas come from the DRA-derived scorings. DRA asks that its data never be sold; that request is passed on to anyone reusing this output, as a request rather than a licence condition, since CC BY-SA allows no added terms."
     },
     {
       "id": "spain-apportionment",

@@ -56,3 +56,7 @@ brazil/upstream/camara/*
 
 __pycache__/
 *.pyc
+
+# Local Jekyll preview of docs/
+_site/
+.jekyll-cache/
