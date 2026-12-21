@@ -65,6 +65,16 @@ th, td { padding: .4rem .6rem; border-bottom: 1px solid var(--rule);
 th:first-child, td:first-child { text-align: left; white-space: normal; }
 thead th { color: var(--dim); font-weight: 600; border-bottom-color: #3a3f49; }
 tbody tr:last-child td { border-bottom: none; }
+tfoot th { border-top: 1px solid #3a3f49; border-bottom: none; }
+/* Sortable tables: the header is a button. A sortable column shows both arrows; the sorted one
+   shows only the arrow for its current order. */
+table.sortable th button { font:inherit; color:inherit; background:none; border:0; padding:0;
+  cursor:pointer; }
+table.sortable th button:hover { color:var(--link); }
+table.sortable th button::after { content:"\25B2\A\25BC"; white-space:pre; display:inline-block;
+  vertical-align:middle; font-size:.5em; line-height:1; margin-left:.45em; opacity:.6; }
+table.sortable th[aria-sort="ascending"] button::after { content:"\25B2"; opacity:1; }
+table.sortable th[aria-sort="descending"] button::after { content:"\25BC"; opacity:1; }
 td b { color: #fff; }
 
 /* Headline figures for a section. */
@@ -97,3 +107,11 @@ footer .chev { display:inline-block; width:.7rem; height:.7rem; margin:0 .3rem .
   transform:rotate(45deg); transition:transform .15s; }
 footer details[open] .chev { transform:rotate(-135deg); margin:.3rem .3rem 0; }
 footer details > p:first-of-type { margin-top:1rem; }
+
+/* Footnotes, as Jekyll's markdown renders them */
+sup[role="doc-noteref"] a { text-decoration:none; padding:0 .1em; }
+.footnotes hr { display:none; }
+.footnotes ol { margin:.6rem 0 0; padding-left:1.6rem; }
+.footnotes li { margin-top:.6rem; }
+.footnotes li p { margin:0; }
+.reversefootnote { text-decoration:none; }
