@@ -24,7 +24,7 @@ Parties present unordered lists of candidates in each district, at most twice th
 
 ## Counting and Party Apportionment
 
-Any candidates reaching a quota of votes - e.g. votes divided by seats - is elected, up to the base number for the district. Each district also totals the number of votes for each party. Those numbers are used to calculate a nationwide number of total seats for each party [^4], preserving the seats already allocated [^5].
+Any candidate over a quota of votes - e.g. votes / (seats + 1) - is elected, up to the base number for the district. Each district also totals the number of votes for each party. Those numbers are used to calculate a nationwide number of total seats for each party [^4], preserving the seats already allocated [^5].
 
 ## Filling Out All the Seats
 
